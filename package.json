@@ -24,7 +24,7 @@
   },
 
   "dependencies": {
-    "@astrojs/check": "^0.9.9",
+    "@astrojs/check": "^0.9.12",
     "@astrojs/react": "^5.0.7",
     "@astrojs/vercel": "^10.0.8",
     "@tailwindcss/vite": "^4.2.2",
