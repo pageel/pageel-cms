@@ -2,7 +2,7 @@
 import { verifySession, hasEnvGitConfig, hasEnvAuth, COOKIE_NAME } from '../lib/session';
 import { getSsoRedirectUrl } from '../lib/auth-bridge';
 
-// // @para-doc [#csa-cms-cfr-sso-loop-breaker]
+// @para-doc [#csa-cms-cfr-sso-loop-breaker]
 // Read error query param and logout flag
 const rawError = Astro.url.searchParams.get('error') || '';
 const logoutRequested = Astro.url.searchParams.get('logout') === 'true' || !!rawError;
@@ -25,7 +25,7 @@ if (sessionCookie && !logoutRequested) {
   }
 }
 
-// // @para-doc [#csa-cms-cfr-login-error-banner]
+// @para-doc [#csa-cms-cfr-login-error-banner]
 const ALLOWED_ERRORS: Record<string, string> = {
   GITHUB_TOKEN_EXPIRED: 'Your GitHub Token session has expired or been revoked. Please sign in again.',
   REPO_ACCESS_DENIED: 'Unable to access GitHub repository. Please verify account permissions.',
@@ -41,7 +41,7 @@ const envAuthConfigured = hasEnvAuth();
 
 // Resolve PAGEEL_WORKER_URL (Worker API) for SSO bridge redirect
 const workerUrl = (typeof process !== 'undefined' ? process.env?.PAGEEL_WORKER_URL : '') || import.meta.env.PAGEEL_WORKER_URL || (Astro.locals as any)?.runtime?.env?.PAGEEL_WORKER_URL || (typeof process !== 'undefined' ? process.env?.PAGEEL_APP_URL : '') || import.meta.env.PAGEEL_APP_URL || (Astro.locals as any)?.runtime?.env?.PAGEEL_APP_URL || '';
-// // @para-doc [#csa-cms-cfr-sso-force-reauth]
+// @para-doc [#csa-cms-cfr-sso-force-reauth]
 const isTokenExpired = rawError === 'GITHUB_TOKEN_EXPIRED';
 const needsForceReauth = isTokenExpired || logoutRequested;
 const hasSso = !!workerUrl;
@@ -305,17 +305,17 @@ const ssoRedirectUrl = baseSsoUrl ? `${baseSsoUrl}${ssoRedirectParams}` : '';
       {errorMessage && <div class="error-msg">{errorMessage}</div>}
       
       {hasSso ? (
-        <!-- @para-doc [#csa-cms-app-int-opt-in] -->
         <div class="sso-section">
+          {/* @para-doc [#csa-cms-app-int-opt-in] */}
           <p style="font-size: 0.85rem; color: #555; text-align: center; margin-bottom: 1.25rem; line-height: 1.45;">
             SSO Mode is active. You will be redirected to Pageel App for authentication.
           </p>
-          <!-- // @para-doc [#csa-cms-cfr-reauth-button-ui] -->
-          <!-- @para-doc [#csa-cms-app-int-button] -->
+          {/* @para-doc [#csa-cms-cfr-reauth-button-ui] */}
+          {/* @para-doc [#csa-cms-app-int-button] */}
           <a href={ssoRedirectUrl} class="sso-button">
             {needsForceReauth ? 'Re-authenticate & Sign In ↗' : 'Sign In with Pageel App'}
           </a>
-          <!-- // @para-doc [#csa-cms-cfr-full-logout-escape-hatch] -->
+          {/* @para-doc [#csa-cms-cfr-full-logout-escape-hatch] */}
           {needsForceReauth && (
             <a href="/api/auth/logout?logout=true" class="escape-hatch-link" style="display: block; text-align: center; margin-top: 0.85rem; font-size: 0.8rem; color: #666; text-decoration: underline;">
               Full Logout & Switch Account
@@ -324,7 +324,7 @@ const ssoRedirectUrl = baseSsoUrl ? `${baseSsoUrl}${ssoRedirectParams}` : '';
         </div>
       ) : (
         <form method="POST" action="/api/auth/login">
-          <!-- // @para-doc [#csa-cms-cfr-server-env-hint] -->
+          {/* @para-doc [#csa-cms-cfr-server-env-hint] */}
           {envGitConfigured && isTokenExpired && (
             <div style="background: #fff5f5; border: 1px solid #feb2b2; border-radius: 6px; padding: 0.75rem; margin-bottom: 1rem; font-size: 0.85rem; color: #c53030; line-height: 1.4;">
               ⚠️ <strong>Server Configuration Warning:</strong> The <code>GITHUB_TOKEN</code> variable in server <code>.env</code> has expired or been revoked. Please update <code>.env</code> on server.
@@ -338,7 +338,7 @@ const ssoRedirectUrl = baseSsoUrl ? `${baseSsoUrl}${ssoRedirectParams}` : '';
                 <input type="text" id="repo" name="repo" placeholder="owner/repo" required />
                 <p class="help-text">GitHub repository (e.g. myuser/my-blog)</p>
               </div>
-              <!-- // @para-doc [#csa-cms-cfr-form-clear-autofill] -->
+              {/* @para-doc [#csa-cms-cfr-form-clear-autofill] */}
               <div class="field">
                 <label for="token">GitHub Token</label>
                 <input
@@ -396,7 +396,7 @@ const ssoRedirectUrl = baseSsoUrl ? `${baseSsoUrl}${ssoRedirectParams}` : '';
   </div>
 
   <script>
-    // // @para-doc [#csa-cms-cfr-client-cache-purge]
+    // @para-doc [#csa-cms-cfr-client-cache-purge]
     if (window.location.search.includes('logout=true') || window.location.search.includes('error=')) {
       try {
         localStorage.clear();
