@@ -50,6 +50,7 @@ export class ProxyGitAdapter implements IGitService {
 
   // @para-doc [#csa-cms-sec-gap-client-header-proxy]
   // @para-doc [#csa-cms-sec-cors-credentials]
+  // @para-doc [#csa-cms-sec-cf-waf-interop]
   private async proxyJsonCall(action: string, params: Record<string, any> = {}): Promise<any> {
     const csrfToken = this.getCsrfToken();
     const response = await fetch(`${this.baseUrl}/api/proxy/git`, {
@@ -65,7 +66,7 @@ export class ProxyGitAdapter implements IGitService {
     const contentType = response.headers.get('content-type') || '';
 
     // 1. Content-Type guard: detect CF challenge HTML response
-    // // @para-doc [#csa-cms-cfr-error-classification]
+    // @para-doc [#csa-cms-cfr-error-classification]
     if (contentType.includes('text/html') || (!contentType.includes('application/json') && contentType !== '')) {
       throw new CloudflareChallengeError(`Cloudflare challenge detected (${response.status})`);
     }

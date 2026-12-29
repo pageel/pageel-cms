@@ -16,6 +16,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Clean Zod Auth Schemas**: Refactored `loginSchema` into mode-dependent schemas (`serverModeLoginSchema` & `openModeLoginSchema`) eliminating `'dummy-password'` fallback in Open Mode (`#csa-cms-sec-ac-login-zod-clean`).
 - **AVIF Magic Bytes Support**: Added `.avif` magic bytes pattern check (`ftypavif`/`ftypavis`) to `validateFileMagicBytes()` in `security-utils.ts` and `upload.ts` (`#csa-cms-sec-gap-avif`).
 
+### Fixed
+
+- **Astro JSX Comment Compatibility (`@astrojs/check >= 0.9.12`)**: Converted inline HTML `@para-doc` comments inside JSX ternary expressions in `src/pages/login.astro` to valid JSX comments (`{/* @para-doc [...] */}`), resolving 27 CI type-check errors on Dependabot PR #60. Also normalized double-slash `// // @para-doc` comments in `login.astro` and `proxyGitService.ts`, and bound `#csa-cms-sec-cf-waf-interop` on `ProxyGitAdapter.proxyJsonCall`.
+
+### Changed
+
+- **CI/CD Hardening**: Added `npm run version:check` to `CI Quality Gate` (`ci.yml`), enabled `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'` in `ci.yml` and `dependabot-auto-merge.yml`, and extended `scripts/check-version-sync.mjs` / `scripts/sync-package-versions.mjs` to validate and sync the Markdown body version (`> **Version**:`) in `project.md`.
+
 ## [2.5.8] - 2026-07-30
 
 ### Fixed
